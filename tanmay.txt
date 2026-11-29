@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FPL Mini Project - Simple Calculator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background-color: #f4f6f8;
+      color: #1f2328;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+    .card {
+      background-color: #ffffff;
+      border: 1px solid #d0d7de;
+      border-radius: 8px;
+    }
+    .calc-btn {
+      border: 1px solid #d0d7de;
+      border-radius: 6px;
+      font-weight: 600;
+      transition: background-color 0.12s ease;
+    }
+    .calc-btn:active {
+      transform: translateY(1px);
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+  <!-- Header -->
+  <header class="bg-white border-b border-[#d0d7de]">
+    <div class="max-w-4xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h1 class="text-lg sm:text-xl font-bold text-[#1f2328]">
+          FPL Mini Project: Simple Calculator
+        </h1>
+        <p class="text-xs sm:text-sm text-[#59636e]">
+          First Year Engineering (FY B.E.) &mdash; Fundamentals of Programming Languages
+        </p>
+      </div>
+
+      <!-- Simple Tab Buttons -->
+      <nav class="flex gap-2" aria-label="Project Sections">
+        <button
+          id="tab-calc"
+          type="button"
+          class="px-4 py-2 text-sm font-semibold rounded-md bg-[#0969da] text-white"
+        >
+          Calculator
+        </button>
+        <button
+          id="tab-code"
+          type="button"
+          class="px-4 py-2 text-sm font-semibold rounded-md bg-[#f4f6f8] text-[#1f2328] border border-[#d0d7de] hover:bg-[#eaeef2]"
+        >
+          C Code
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-4xl mx-auto px-4 py-6">
+    <!-- ==================== SECTION 1: CALCULATOR ==================== -->
+    <section id="section-calc" class="grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
+      <!-- Calculator Box -->
+      <div class="md:col-span-7 card p-4 sm:p-5">
+        <div class="mb-3 flex items-center justify-between">
+          <span class="text-sm font-semibold text-[#1f2328]">Standard &amp; Basic Math</span>
+          <span class="text-xs text-[#59636e]">Supports keyboard input</span>
+        </div>
+
+        <!-- Display Screen -->
+        <div class="bg-[#f4f6f8] border border-[#d0d7de] rounded-md p-3.5 mb-4">
+          <div id="expression-line" class="mono text-xs text-[#59636e] min-h-[1.1rem] text-right">
+            &nbsp;
+          </div>
+          <div id="display-screen" class="mono text-2xl sm:text-3xl font-bold text-[#1f2328] text-right break-all mt-1">
+            0
+          </div>
+          <div id="error-line" class="text-xs font-medium text-[#cf222e] mt-1.5 hidden"></div>
+        </div>
+
+        <!-- Keypad Grid -->
+        <div class="grid grid-cols-4 gap-2">
+          <!-- Row 1: Clear, Backspace, Square, Square Root -->
+          <button type="button" id="btn-clear" class="calc-btn py-3 bg-[#ffebe9] text-[#cf222e] hover:bg-[#ffd8d3]">
+            C
+          </button>
+          <button type="button" id="btn-back" class="calc-btn mono py-3 bg-[#f6f8fa] text-[#1f2328] hover:bg-[#eaeef2]">
+            &larr;
+          </button>
+          <button type="button" id="btn-sqr" class="calc-btn mono py-3 bg-[#ddf4ff] text-[#0969da] hover:bg-[#b6e3ff]">
+            x&sup2;
+          </button>
+          <button type="button" id="btn-sqrt" class="calc-btn mono py-3 bg-[#ddf4ff] text-[#0969da] hover:bg-[#b6e3ff]">
+            &radic;x
+          </button>
+
+          <!-- Row 2 -->
+          <button type="button" data-num="7" class="calc-btn mono py-3 bg-white text-[#1f2328] hover:bg-[#f6f8fa]">7</button>
+          <button type="button" data-num="8" class="calc-btn mono py-3 bg-white text-[#1f2328] hover:bg-[#f6f8fa]">8</button>
+          <button type="button" data-num="9" class="calc-btn mono py-3 bg-white text-[#1f2328] hover:bg-[#f6f8fa]">9</button>
+          <button type="button" data-op="/" class="calc-btn mono py-3 bg-[#f6f8fa] text-[#0969da] hover:bg-[#eaeef2]">&divide;</button>
+
+          <!-- Row 3 -->
+          <button type="button" data-num="4" class="calc-btn mono py-3 bg-white text-[#1f2328] hover:bg-[#f6f8fa]">4</button>
+          <button type="button" data-num="5" class="calc-btn mono py-3 bg-white text-[#1f2328] hover:bg-[#f6f8fa]">5</button>
+          <button type="button" data-num="6" class="calc-btn mono py-3 bg-white text-[#1f2328] hover:bg-[#f6f8fa]">6</button>
+          <button type="button" data-op="*" class="calc-btn mono py-3 bg-[#f6f8fa] text-[#0969da] hover:bg-[#eaeef2]">&times;</button>
+
+          <!-- Row 4 -->
+          <button type="button" data-num="1" class="calc-btn mono py-3 bg-white text-[#1f2328] hover:bg-[#f6f8fa]">1</button>
+          <button type="button" data-num="2" class="calc-btn mono py-3 bg-white text-[#1f2328] hover:bg-[#f6f8fa]">2</button>
+          <button type="button" data-num="3" class="calc-btn mono py-3 bg-white text-[#1f2328] hover:bg-[#f6f8fa]">3</button>
+          <button type="button" data-op="-" class="calc-btn mono py-3 bg-[#f6f8fa] text-[#0969da] hover:bg-[#eaeef2]">&minus;</button>
+
+          <!-- Row 5 -->
+          <button type="button" data-num="0" class="calc-btn mono py-3 bg-white text-[#1f2328] hover:bg-[#f6f8fa]">0</button>
+          <button type="button" data-num="." class="calc-btn mono py-3 bg-white text-[#1f2328] hover:bg-[#f6f8fa]">.</button>
+          <button type="button" id="btn-eq" class="calc-btn mono py-3 bg-[#0969da] text-white border-[#0969da] hover:bg-[#0860ca]">=</button>
+          <button type="button" data-op="+" class="calc-btn mono py-3 bg-[#f6f8fa] text-[#0969da] hover:bg-[#eaeef2]">+</button>
+        </div>
+
+        <p class="mt-3 text-xs text-[#59636e]">
+          Operations: Addition (+), Subtraction (-), Multiplication (*), Division (/), Square (x&sup2;), and Square Root (&radic;x).
+        </p>
+      </div>
+
+      <!-- Calculation History Box -->
+      <div class="md:col-span-5 card p-4 sm:p-5">
+        <div class="flex items-center justify-between pb-2.5 mb-3 border-b border-[#d0d7de]">
+          <h2 class="text-sm font-bold text-[#1f2328]">Calculation History</h2>
+          <button
+            id="btn-clear-history"
+            type="button"
+            class="text-xs text-[#0969da] hover:underline font-medium"
+          >
+            Clear
+          </button>
+        </div>
+        <ul id="history-list" class="space-y-2 max-h-80 overflow-y-auto text-sm">
+          <li id="history-empty" class="text-xs text-[#59636e] py-6 text-center">
+            No calculations performed yet.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 2: C CODE ==================== -->
+    <section id="section-code" class="hidden space-y-5">
+      <!-- C Source Code Card -->
+      <div class="card overflow-hidden">
+        <div class="px-4 py-3 bg-[#f6f8fa] border-b border-[#d0d7de] flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="mono text-sm font-bold text-[#1f2328]">calculator.c</span>
+            <span class="text-xs text-[#59636e] ml-2">Menu-driven C program</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="copy-status" class="text-xs font-medium text-[#1a7f37] hidden">Copied!</span>
+            <button
+              id="btn-copy"
+              type="button"
+              class="px-3 py-1.5 text-xs font-semibold rounded-md bg-white border border-[#d0d7de] text-[#1f2328] hover:bg-[#eaeef2]"
+            >
+              Copy Code
+            </button>
+          </div>
+        </div>
+
+        <pre class="p-4 overflow-x-auto text-xs sm:text-sm mono leading-relaxed bg-white text-[#1f2328]"><code id="c-code-block">#include &lt;stdio.h&gt;
+#include &lt;math.h&gt;
+
+int main() {
+    int choice;
+    double a, b, ans;
+
+    while (1) {
+        printf("\n--- Simple Calculator ---\n");
+        printf("1. Add (+)\n");
+        printf("2. Subtract (-)\n");
+        printf("3. Multiply (*)\n");
+        printf("4. Divide (/)\n");
+        printf("5. Square (x^2)\n");
+        printf("6. Square Root (sqrt)\n");
+        printf("7. Exit\n");
+        printf("Enter choice: ");
+        scanf("%d", &amp;choice);
+
+        if (choice == 7) {
+            printf("Program closed.\n");
+            break;
+        }
+
+        if (choice &gt;= 1 &amp;&amp; choice &lt;= 4) {
+            printf("Enter two numbers: ");
+            scanf("%lf %lf", &amp;a, &amp;b);
+
+            if (choice == 1) {
+                ans = a + b;
+                printf("Answer = %.2lf\n", ans);
+            } else if (choice == 2) {
+                ans = a - b;
+                printf("Answer = %.2lf\n", ans);
+            } else if (choice == 3) {
+                ans = a * b;
+                printf("Answer = %.2lf\n", ans);
+            } else if (choice == 4) {
+                if (b == 0) {
+                    printf("Cannot divide by zero.\n");
+                } else {
+                    ans = a / b;
+                    printf("Answer = %.2lf\n", ans);
+                }
+            }
+        } else if (choice == 5) {
+            printf("Enter a number: ");
+            scanf("%lf", &amp;a);
+            ans = a * a;
+            printf("Square = %.2lf\n", ans);
+        } else if (choice == 6) {
+            printf("Enter a number: ");
+            scanf("%lf", &amp;a);
+            if (a &lt; 0) {
+                printf("Negative number square root not possible.\n");
+            } else {
+                ans = sqrt(a);
+                printf("Square root = %.2lf\n", ans);
+            }
+        } else {
+            printf("Wrong choice, try again.\n");
+        }
+    }
+
+    return 0;
+}</code></pre>
+      </div>
+
+      <!-- Plain-English Explanation Notes -->
+      <div class="card p-4 sm:p-5 space-y-4">
+        <h2 class="text-base font-bold text-[#1f2328] border-b border-[#d0d7de] pb-2">
+          Program Explanation Notes
+        </h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-[#1f2328]">
+          <div>
+            <h3 class="font-semibold mb-1">1. Variables Used</h3>
+            <ul class="list-disc pl-5 space-y-1 text-[#59636e]">
+              <li><code class="mono text-[#1f2328]">int choice</code>: Stores the menu option (1 to 7) entered by the user.</li>
+              <li><code class="mono text-[#1f2328]">double a, b</code>: Stores the input numbers (supports decimal values).</li>
+              <li><code class="mono text-[#1f2328]">double ans</code>: Stores the calculated result.</li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="font-semibold mb-1">2. Loop &amp; Condition Logic</h3>
+            <ul class="list-disc pl-5 space-y-1 text-[#59636e]">
+              <li><code class="mono text-[#1f2328]">while (1)</code>: Runs the menu repeatedly until the user selects option 7 (<code class="mono text-[#1f2328]">break</code>).</li>
+              <li><code class="mono text-[#1f2328]">if-else</code>: Matches the user's choice and runs the selected math operation.</li>
+              <li><code class="mono text-[#1f2328]">sqrt(a)</code>: Built-in function from <code class="mono text-[#1f2328]">&lt;math.h&gt;</code> used for square root.</li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="font-semibold mb-1">3. Error Checks</h3>
+            <ul class="list-disc pl-5 space-y-1 text-[#59636e]">
+              <li><strong>Division by zero:</strong> Checks <code class="mono text-[#1f2328]">if (b == 0)</code> before dividing so the program does not crash.</li>
+              <li><strong>Negative square root:</strong> Checks <code class="mono text-[#1f2328]">if (a &lt; 0)</code> because real square roots do not exist for negative numbers.</li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="font-semibold mb-1">4. How to Compile &amp; Run</h3>
+            <p class="text-[#59636e] mb-1.5">On Linux / GCC terminal (use <code class="mono text-[#1f2328]">-lm</code> for math library):</p>
+            <div class="mono text-xs bg-[#f6f8fa] border border-[#d0d7de] rounded p-2 text-[#1f2328]">
+              gcc calculator.c -o calculator -lm<br />
+              ./calculator
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      // Tab switching
+      const tabCalc = document.getElementById('tab-calc');
+      const tabCode = document.getElementById('tab-code');
+      const sectionCalc = document.getElementById('section-calc');
+      const sectionCode = document.getElementById('section-code');
+
+      function setActiveTab(tab) {
+        const isCalc = tab === 'calc';
+        sectionCalc.classList.toggle('hidden', !isCalc);
+        sectionCode.classList.toggle('hidden', isCalc);
+
+        if (isCalc) {
+          tabCalc.className = 'px-4 py-2 text-sm font-semibold rounded-md bg-[#0969da] text-white';
+          tabCode.className = 'px-4 py-2 text-sm font-semibold rounded-md bg-[#f4f6f8] text-[#1f2328] border border-[#d0d7de] hover:bg-[#eaeef2]';
+        } else {
+          tabCode.className = 'px-4 py-2 text-sm font-semibold rounded-md bg-[#0969da] text-white';
+          tabCalc.className = 'px-4 py-2 text-sm font-semibold rounded-md bg-[#f4f6f8] text-[#1f2328] border border-[#d0d7de] hover:bg-[#eaeef2]';
+        }
+      }
+
+      tabCalc.addEventListener('click', () => setActiveTab('calc'));
+      tabCode.addEventListener('click', () => setActiveTab('code'));
+
+      // Calculator state
+      let current = '0';
+      let firstOperand = null;
+      let operator = null;
+      let resetNext = false;
+      const history = [];
+
+      const displayEl = document.getElementById('display-screen');
+      const exprEl = document.getElementById('expression-line');
+      const errorEl = document.getElementById('error-line');
+      const historyListEl = document.getElementById('history-list');
+      const historyEmptyEl = document.getElementById('history-empty');
+
+      function showError(msg) {
+        errorEl.textContent = msg;
+        errorEl.classList.remove('hidden');
+      }
+
+      function hideError() {
+        errorEl.textContent = '';
+        errorEl.classList.add('hidden');
+      }
+
+      function cleanNumber(n) {
+        return String(Math.round(n * 1e9) / 1e9);
+      }
+
+      function updateScreen() {
+        displayEl.textContent = current;
+        if (operator && firstOperand !== null) {
+          const opChar = operator === '*' ? '×' : operator === '/' ? '÷' : operator;
+          exprEl.textContent = `${cleanNumber(firstOperand)} ${opChar}`;
+        } else {
+          exprEl.innerHTML = '&nbsp;';
+        }
+      }
+
+      function pushHistory(text, result) {
+        history.unshift({ text, result });
+        if (history.length > 20) history.pop();
+        renderHistory();
+      }
+
+      function renderHistory() {
+        historyListEl.innerHTML = '';
+        if (history.length === 0) {
+          historyListEl.appendChild(historyEmptyEl);
+          return;
+        }
+        history.forEach((item) => {
+          const li = document.createElement('li');
+          li.className = 'p-2.5 rounded border border-[#d0d7de] bg-[#f6f8fa] hover:bg-[#eaeef2] cursor-pointer';
+          li.innerHTML = `<div class="mono text-xs text-[#59636e]">${item.text}</div><div class="mono text-sm font-bold text-[#1f2328]">= ${item.result}</div>`;
+          li.addEventListener('click', () => {
+            hideError();
+            current = item.result;
+            resetNext = true;
+            updateScreen();
+          });
+          historyListEl.appendChild(li);
+        });
+      }
+
+      function appendNumber(digit) {
+        hideError();
+        if (resetNext) {
+          current = digit === '.' ? '0.' : digit;
+          resetNext = false;
+          updateScreen();
+          return;
+        }
+        if (digit === '.' && current.includes('.')) return;
+        current = current === '0' && digit !== '.' ? digit : current + digit;
+        updateScreen();
+      }
+
+      function calculate(a, b, op) {
+        if (op === '+') return { ok: true, val: a + b };
+        if (op === '-') return { ok: true, val: a - b };
+        if (op === '*') return { ok: true, val: a * b };
+        if (op === '/') {
+          if (b === 0) return { ok: false, msg: 'Cannot divide by zero.' };
+          return { ok: true, val: a / b };
+        }
+        return { ok: false, msg: 'Invalid operation.' };
+      }
+
+      function chooseOperator(nextOp) {
+        hideError();
+        const num = parseFloat(current);
+        if (Number.isNaN(num)) return;
+
+        if (firstOperand === null) {
+          firstOperand = num;
+        } else if (!resetNext && operator) {
+          const res = calculate(firstOperand, num, operator);
+          if (!res.ok) {
+            showError(res.msg);
+            return;
+          }
+          firstOperand = res.val;
+          current = cleanNumber(res.val);
+        }
+
+        operator = nextOp;
+        resetNext = true;
+        updateScreen();
+      }
+
+      function evaluateEquals() {
+        hideError();
+        if (operator === null || firstOperand === null) return;
+        const secondOperand = parseFloat(current);
+        if (Number.isNaN(secondOperand)) return;
+
+        const res = calculate(firstOperand, secondOperand, operator);
+        if (!res.ok) {
+          showError(res.msg);
+          return;
+        }
+
+        const formatted = cleanNumber(res.val);
+        const opChar = operator === '*' ? '×' : operator === '/' ? '÷' : operator;
+        pushHistory(`${cleanNumber(firstOperand)} ${opChar} ${cleanNumber(secondOperand)}`, formatted);
+
+        current = formatted;
+        firstOperand = null;
+        operator = null;
+        resetNext = true;
+        updateScreen();
+      }
+
+      function runSquare() {
+        hideError();
+        const num = parseFloat(current);
+        if (Number.isNaN(num)) return;
+        const formatted = cleanNumber(num * num);
+        pushHistory(`(${cleanNumber(num)})²`, formatted);
+        current = formatted;
+        resetNext = true;
+        updateScreen();
+      }
+
+      function runSqrt() {
+        hideError();
+        const num = parseFloat(current);
+        if (Number.isNaN(num)) return;
+        if (num < 0) {
+          showError('Negative number square root not possible.');
+          return;
+        }
+        const formatted = cleanNumber(Math.sqrt(num));
+        pushHistory(`√(${cleanNumber(num)})`, formatted);
+        current = formatted;
+        resetNext = true;
+        updateScreen();
+      }
+
+      function clearAll() {
+        hideError();
+        current = '0';
+        firstOperand = null;
+        operator = null;
+        resetNext = false;
+        updateScreen();
+      }
+
+      function backspace() {
+        hideError();
+        if (resetNext) return;
+        current = current.length > 1 ? current.slice(0, -1) : '0';
+        updateScreen();
+      }
+
+      // Button events
+      document.querySelectorAll('[data-num]').forEach((btn) => {
+        btn.addEventListener('click', () => appendNumber(btn.getAttribute('data-num')));
+      });
+
+      document.querySelectorAll('[data-op]').forEach((btn) => {
+        btn.addEventListener('click', () => chooseOperator(btn.getAttribute('data-op')));
+      });
+
+      document.getElementById('btn-eq').addEventListener('click', evaluateEquals);
+      document.getElementById('btn-sqr').addEventListener('click', runSquare);
+      document.getElementById('btn-sqrt').addEventListener('click', runSqrt);
+      document.getElementById('btn-clear').addEventListener('click', clearAll);
+      document.getElementById('btn-back').addEventListener('click', backspace);
+
+      document.getElementById('btn-clear-history').addEventListener('click', () => {
+        history.length = 0;
+        renderHistory();
+      });
+
+      // Keyboard support
+      window.addEventListener('keydown', (e) => {
+        if (sectionCalc.classList.contains('hidden')) return;
+        if ((e.key >= '0' && e.key <= '9') || e.key === '.') {
+          appendNumber(e.key);
+        } else if (['+', '-', '*', '/'].includes(e.key)) {
+          chooseOperator(e.key);
+        } else if (e.key === 'Enter' || e.key === '=') {
+          e.preventDefault();
+          evaluateEquals();
+        } else if (e.key === 'Backspace') {
+          backspace();
+        } else if (e.key === 'Escape') {
+          clearAll();
+        }
+      });
+
+      // Copy C Code
+      const copyBtn = document.getElementById('btn-copy');
+      const copyStatus = document.getElementById('copy-status');
+      const codeBlock = document.getElementById('c-code-block');
+
+      copyBtn.addEventListener('click', () => {
+        const textarea = document.createElement('textarea');
+        textarea.value = codeBlock.textContent || '';
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'absolute';
+        textarea.style.left = '-9999px';
+        document.body.appendChild(textarea);
+        textarea.select();
+
+        try {
+          if (document.execCommand('copy')) {
+            copyStatus.classList.remove('hidden');
+            setTimeout(() => copyStatus.classList.add('hidden'), 2000);
+          }
+        } catch (err) {
+          // Ignore copy errors
+        }
+        document.body.removeChild(textarea);
+      });
+
+      updateScreen();
+    })();
+  </script>
+</body>
+</html>
